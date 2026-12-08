@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy - Demin's Backup</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --secondary: #475569;
+      --accent: #059669;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 32px 20px 64px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
+    .updated { color: var(--secondary); font-size: 14px; margin-bottom: 24px; }
+    h2 { margin: 24px 0 8px; font-size: 18px; }
+    p, li { color: var(--secondary); font-size: 15px; }
+    ul { padding-left: 20px; }
+    code { font-family: var(--mono); font-size: 13px; background: #f1f5f9; padding: 2px 6px; border-radius: 5px; color: var(--text); }
+    .back { display: inline-block; margin-bottom: 16px; font-size: 14px; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="./index.html">&larr; Back to Demin's Backup</a>
+    <div class="card">
+      <h1>Privacy Policy for Demin's Backup</h1>
+      <div class="updated">Last updated: December 2026</div>
+
+      <p>
+        Demin's Backup is a server backup tool built for Minecraft server owners. This Privacy Policy explains how Demin's Backup handles your Google account authorization and backup data.
+      </p>
+
+      <h2>1. Google Drive Access Scope</h2>
+      <p>
+        Demin's Backup requests only the limited Google Drive scope <code>https://www.googleapis.com/auth/drive.file</code>.
+        With this permission, Demin's Backup can only create, view, upload, and prune backup archives inside the backup folder it creates for your server (by default named <code>DeminsBackups</code>). It cannot read, modify, or delete your personal Google Drive documents, photos, or other folders.
+      </p>
+
+      <h2>2. Where Your Credentials and Backups Are Stored</h2>
+      <ul>
+        <li>When you link Google Drive, your OAuth refresh token and linked email address are saved locally on your own Minecraft server inside <code>config/demins-backup/token.json</code>.</li>
+        <li>Your server connects directly to official Google API endpoints (<code>oauth2.googleapis.com</code> and <code>www.googleapis.com</code>) over HTTPS.</li>
+        <li>Demin's Backup does not operate a central developer database, analytics collector, or third-party telemetry server. Backup files go straight from your server machine to your Google Drive.</li>
+      </ul>
+
+      <h2>3. Google API Limited Use Disclosure</h2>
+      <p>
+        Demin's Backup's use and transfer of information received from Google APIs adheres to the
+        <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>,
+        including the Limited Use requirements. Google Drive access is used strictly to upload, list, and manage backup archives triggered by you or your server schedule. Data is never sold, shared with advertisers, or used to train machine learning or AI models.
+      </p>
+
+      <h2>4. Optional Discord Notifications</h2>
+      <p>
+        If you choose to enter a Discord webhook URL in your server configuration, Demin's Backup sends short backup completion or error summaries directly to that webhook URL. Leaving the field blank disables Discord messages completely.
+      </p>
+
+      <h2>5. Removing Access and Deleting Data</h2>
+      <ul>
+        <li>Run <code>/backup unlink</code> inside your server, click <strong>Unlink</strong> in the local Web Panel, or delete <code>config/demins-backup/token.json</code> on your server.</li>
+        <li>You can also revoke Demin's Backup access at any time from your Google Account security page at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</li>
+      </ul>
+
+      <h2>6. Contact</h2>
+      <p>
+        For privacy questions or support regarding Demin's Backup, contact: <a href="mailto:demins.project@gmail.com">demins.project@gmail.com</a>.
+      </p>
+    </div>
+  </div>
+</body>
+</html>

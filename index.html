@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demin's Backup - Automated Google Drive Backups for Minecraft Servers</title>
+  <meta name="description" content="Automated Google Drive backups for Paper, Spigot, Purpur, Folia, Fabric, and NeoForge servers with local cleanup and a built-in control panel." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --secondary: #475569;
+      --muted: #64748b;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text);
+    }
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--secondary); }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero { padding: 52px 0 34px; }
+    .tag {
+      display: inline-block;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4.5vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0 0 22px;
+      max-width: 680px;
+      font-size: 17px;
+      color: var(--secondary);
+    }
+    .platforms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .plat {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    h2.section-title {
+      margin: 0 0 14px;
+      font-size: 21px;
+      letter-spacing: -0.015em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--secondary);
+    }
+
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 36px;
+    }
+    .step-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--secondary);
+      font-size: 15px;
+    }
+    .step-list li { margin-bottom: 10px; }
+    .step-list strong { color: var(--text); }
+    code {
+      font-family: var(--mono);
+      font-size: 13px;
+      background: var(--surface-soft);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--text);
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 14px;
+    }
+    .faq-item {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .faq-item h3 {
+      margin: 0 0 5px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .faq-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--secondary);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 44px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="./index.html" style="text-decoration:none;">
+        <span class="logo-badge" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span>Demin's Backup</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#privacy-faq">Privacy &amp; Safety</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="tag">Multi-Platform Minecraft Server Backups</span>
+      <h1>Demin's Backup</h1>
+      <p class="lead">
+        Demin's Backup automatically saves your Minecraft worlds, configs, mods, and plugins, uploads compressed archives straight to your own Google Drive account, and deletes the temporary ZIP file from your server afterward so your storage stays clear.
+      </p>
+      <div class="platforms">
+        <span class="plat">Paper / Spigot / Purpur / Folia</span>
+        <span class="plat">Fabric</span>
+        <span class="plat">NeoForge</span>
+        <span class="plat">Standalone Java</span>
+      </div>
+    </section>
+
+    <h2 id="features" class="section-title">What It Does</h2>
+    <section class="grid">
+      <article class="card">
+        <h3>Easy Google Drive Linking</h3>
+        <p>Connect your Google account in seconds using an 8-letter code on google.com/device. No Google Cloud setup is required by server owners.</p>
+      </article>
+      <article class="card">
+        <h3>Frees Server Disk Space</h3>
+        <p>After Google Drive confirms the upload is complete, the temporary local ZIP file on your server machine is deleted right away.</p>
+      </article>
+      <article class="card">
+        <h3>Custom Folders &amp; Presets</h3>
+        <p>Apply quick server templates or pick individual worlds, config directories, and exclude rules from chat commands or the local Web Dashboard.</p>
+      </article>
+      <article class="card">
+        <h3>Safe Live World Snapshots</h3>
+        <p>Flushes players and worlds cleanly before collecting files, resumes world saving immediately, and optionally notifies your Discord via webhook.</p>
+      </article>
+    </section>
+
+    <section id="how-it-works" class="box">
+      <h2 class="section-title">How It Works Step by Step</h2>
+      <ol class="step-list">
+        <li><strong>Install the JAR:</strong> Drop the plugin or mod file into your server's <code>plugins/</code> folder (Paper, Spigot, Purpur, Folia) or <code>mods/</code> folder (Fabric, NeoForge), then start your server.</li>
+        <li><strong>Connect Your Google Drive:</strong> Run <code>/backup link</code> in chat or console (or open <code>/backup ui</code>), visit <code>google.com/device</code>, type the 8-letter code shown on your screen, and click Allow.</li>
+        <li><strong>Pick Templates &amp; Schedule:</strong> Choose a preset like Standard SMP, Worlds Only, Modded, or Paper Node, set an interval (such as every 6 hours) or cron time, and adjust any include/exclude folders.</li>
+        <li><strong>Automatic Backup Cycle:</strong> When a backup runs, Demin's Backup saves and flushes worlds, packs your chosen files into a temporary <code>.zip</code>, uploads it straight into your own <code>DeminsBackups</code> Google Drive folder in chunks, and deletes the local <code>.zip</code> once the upload succeeds.</li>
+      </ol>
+    </section>
+
+    <section id="privacy-faq" class="box">
+      <h2 class="section-title">Your World &amp; Google Account Safety</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Does Demin's Backup ever see or steal my server world?</h3>
+          <p>No. There is no developer backend, cloud relay, or third-party server sitting in the middle. Everything runs locally on your own Minecraft host, and backups upload directly from your server machine to your personal Google Drive account over HTTPS.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can the mod read my personal Google Drive files, emails, or photos?</h3>
+          <p>No. Demin's Backup only requests the narrow <code>https://www.googleapis.com/auth/drive.file</code> permission scope. Google restricts that scope so the app can only see and manage backup files and folders it creates itself.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Where is my Google login token stored?</h3>
+          <p>Your login token is saved only on your own server inside <code>config/demins-backup/token.json</code>, which is automatically excluded from every backup archive so your credentials never leave your machine.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What happens if Google Drive is down or my internet drops?</h3>
+          <p>Demin's Backup never deletes your local backup ZIP unless Google Drive confirms the full upload succeeded. If an upload fails, your archive stays safely on your server disk.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I disconnect my Google account later?</h3>
+          <p>Run <code>/backup unlink</code> in-game, click Unlink in the Web Control Panel, or remove access anytime inside your Google Account permissions settings.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>Demin's Backup. Support contact: <a href="mailto:demins.project@gmail.com">demins.project@gmail.com</a></div>
+    <div class="foot-links">
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms of Service</a>
+    </div>
+  </footer>
+</body>
+</html>
